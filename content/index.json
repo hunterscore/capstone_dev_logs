@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T00:24:28Z",
+ "generated": "2026-12-02T00:33:22Z",
  "counts": {
   "log": 9,
   "minutes": 2,
@@ -267,7 +267,7 @@
    "kind": "idea",
    "title": "Monorail Tripteron",
    "date": "2026-09-30",
-   "updated": null,
+   "updated": "2026-12-01",
    "authors": [
     "Nathan"
    ],
@@ -275,18 +275,18 @@
     "printing"
    ],
    "attendees": [],
-   "status": "shortlisted",
+   "status": "rejected",
    "summary": "",
    "source": "ideas/Monorail-Tripteron.md",
    "attachments": [],
-   "body": "# Idea name Monorail Tripteron\n\n## Problem\n3D Printers are limited in printing long parts such as car pieces. \n\n## Proposed solution\nCreate a monorail tripteron system that spans a long y axis.\n\n## Decision notes\nN/A\n\n## Objective\n- Print parts longer than a desktop printer\n- Accuracy on the y-axis\n- Affordable\n- Easy to calibrate/set up\n- Device should be able to fit on a workbench\n\n## Constraints\n- Device must use a linear rail\n- Device must run on wall power\n- Device must not deflect over 1mm\n- Device must have an e-stop\n\n## Criteria\n- Volume/dimensions\n- Accuracy\n- Print speed\n- Calibration time\n- Cost"
+   "body": "# Idea name Monorail Tripteron\n\n## Problem\n3D Printers are limited in printing long parts such as car pieces. \n\n## Proposed solution\nCreate a monorail tripteron system that spans a long y axis.\n\n## Decision notes\n- Not selected. We went with Monorail Pick and Place (SHARE)\n\n## Objective\n- Print parts longer than a desktop printer\n- Accuracy on the y-axis\n- Affordable\n- Easy to calibrate/set up\n- Device should be able to fit on a workbench\n\n## Constraints\n- Device must use a linear rail\n- Device must run on wall power\n- Device must not deflect over 1mm\n- Device must have an e-stop\n\n## Criteria\n- Volume/dimensions\n- Accuracy\n- Print speed\n- Calibration time\n- Cost"
   },
   {
    "id": "ideas/Monorail-PicknPlace",
    "kind": "idea",
    "title": "Monorail Pick and Place",
    "date": "2026-09-30",
-   "updated": null,
+   "updated": "2026-12-01",
    "authors": [
     "Hunter"
    ],
@@ -294,18 +294,18 @@
     "placing"
    ],
    "attendees": [],
-   "status": "shortlisted",
+   "status": "selected",
    "summary": "",
    "source": "ideas/Monorail-PicknPlace.md",
    "attachments": [],
-   "body": "# Idea name Monorail Pick and Place\n\n## Problem\nPick and place systems for labs/manufacturing have a large footprint and cannot be contained on the workbench.\nAutomating work in chemical labs. Need movement across a long workbench. With modular design to replicate on multiple workbenches.\n\n## Proposed solution\nCreate a monorail tripteron system that spans a long y axis.\n\n## Decision notes\nN/A\n\n## Objective\n- Pick and place parts for contained workspaces (i.e. hoods, enclosures)\n- Accuracy on the xy-axis\n- Affordable\n- Easy to calibrate/set up\n- Device should be able to fit on a workbench\n\n## Constraints\n- Device must use a linear rail\n- Device must run on wall power\n- Device must not deflect over 1mm\n- Device must have an e-stop\n\n## Criteria\n- Volume/dimensions\n- Accuracy\n- Pick and place speed\n- Calibration time\n- Cost"
+   "body": "# Idea name Monorail Pick and Place\n\n## Problem\nPick and place systems for labs/manufacturing have a large footprint and cannot be contained on the workbench.\nAutomating work in chemical labs. Need movement across a long workbench. With modular design to replicate on multiple workbenches.\n\n## Proposed solution\nCreate a monorail tripteron system that spans a long y axis.\n\n## Decision notes\n- Selected. Became SHARE, a bench-mounted sample-handling system for self-driving labs\n- Monorail tripteron design picked at the PDP (Oct 15), top score in the weighted decision matrix\n\n## Objective\n- Pick and place parts for contained workspaces (i.e. hoods, enclosures)\n- Accuracy on the xy-axis\n- Affordable\n- Easy to calibrate/set up\n- Device should be able to fit on a workbench\n\n## Constraints\n- Device must use a linear rail\n- Device must run on wall power\n- Device must not deflect over 1mm\n- Device must have an e-stop\n\n## Criteria\n- Volume/dimensions\n- Accuracy\n- Pick and place speed\n- Calibration time\n- Cost"
   },
   {
    "id": "ideas/Monorail-PCB",
    "kind": "idea",
    "title": "Monorail PCB",
    "date": "2026-09-30",
-   "updated": null,
+   "updated": "2026-12-01",
    "authors": [
     "Justin"
    ],
@@ -313,18 +313,18 @@
     "placing"
    ],
    "attendees": [],
-   "status": "shortlisted",
+   "status": "rejected",
    "summary": "",
    "source": "ideas/Monorail-PCB.md",
    "attachments": [],
-   "body": "# Idea name Monorail PCB\n\n## Problem\nAutomate PCB assembly.\n\n## Proposed solution\nCreate a system that spans on a rail to assemble, heat, and test a PCB.\n\n## Decision notes\nN/A\n\n## Objective\n- Pick and place parts for contained workspaces (i.e. hoods, enclosures)\n- Accuracy on the xy-axis\n- Affordable\n- Easy to calibrate/set up\n- Device should be able to fit on a workbench\n\n## Constraints\n- Device must use a linear rail\n- Device must run on wall power\n- Device must not deflect over 1mm\n- Device must have an e-stop\n\n## Criteria\n- Volume/dimensions\n- Accuracy\n- Pick and place speed\n- Heater time and control\n- Calibration time\n- Cost"
+   "body": "# Idea name Monorail PCB\n\n## Problem\nAutomate PCB assembly.\n\n## Proposed solution\nCreate a system that spans on a rail to assemble, heat, and test a PCB.\n\n## Decision notes\n- Not selected. We went with Monorail Pick and Place (SHARE)\n\n## Objective\n- Pick and place parts for contained workspaces (i.e. hoods, enclosures)\n- Accuracy on the xy-axis\n- Affordable\n- Easy to calibrate/set up\n- Device should be able to fit on a workbench\n\n## Constraints\n- Device must use a linear rail\n- Device must run on wall power\n- Device must not deflect over 1mm\n- Device must have an e-stop\n\n## Criteria\n- Volume/dimensions\n- Accuracy\n- Pick and place speed\n- Heater time and control\n- Calibration time\n- Cost"
   },
   {
    "id": "ideas/MicroAlchemy",
    "kind": "idea",
    "title": "MAL-02: Metal Deposition Semiconductor Process Tool",
    "date": "2026-09-22",
-   "updated": null,
+   "updated": "2026-12-01",
    "authors": [
     "Hunter",
     "Justin",
@@ -335,18 +335,18 @@
     "outdoors"
    ],
    "attendees": [],
-   "status": "considering",
+   "status": "rejected",
    "summary": "",
    "source": "ideas/MicroAlchemy.md",
    "attachments": [],
-   "body": "# Idea name MAL-02: Metal Deposition Semiconductor Process Tool\n\n## Problem\n[MicroAlchemy](https://uwaterloo.ca/centre-for-work-integrated-learning/catalogs/capstone-projects/mal-02)"
+   "body": "# Idea name MAL-02: Metal Deposition Semiconductor Process Tool\n\n## Problem\n[MicroAlchemy](https://uwaterloo.ca/centre-for-work-integrated-learning/catalogs/capstone-projects/mal-02)\n\n## Decision notes\n- Not selected. We went with Monorail Pick and Place (SHARE)"
   },
   {
    "id": "ideas/AR_snowboard_goggles",
    "kind": "idea",
    "title": "AR Snowboard Goggles",
    "date": "2026-09-22",
-   "updated": null,
+   "updated": "2026-12-01",
    "authors": [
     "Nathan"
    ],
@@ -354,18 +354,18 @@
     "outdoors"
    ],
    "attendees": [],
-   "status": "shortlisted",
+   "status": "rejected",
    "summary": "",
    "source": "ideas/AR_snowboard_goggles.md",
    "attachments": [],
-   "body": "# Idea name AR Snowboard Goggles\n\n## Problem\nSnowboarders and skiiers use apps such as Slopes and Strava to track their stats on runs and to locate their friends on other parts of the mountain. However using your phone for these apps poses several problems while on the mountain:\n1. drains phone battery quickly\n2. unable to check speed while on run\n3. need to take off gloves and check phone to use apps\n\n## Proposed solution\nCreate a goggle attachment that creates a display of speeds and location arrows. The locational arrows point to people in your party and/or mountain structures (chalet, lifts).\n\n## Decision notes\nN/A\n\n## Objective\n- Display current speed, heading, altitude and direction to nearest friend\n- The attachment should be less than $250\n- light weight < 500g\n- Device should record video footage\n- Device should non-invasively attaches to most helmet/goggles\n- Device should be water resistant\n\n## Constraints\n- Device must operate in sub-zero temperatures\n- Device must meet IP44 for snow/water resistance\n- Device must not require permanent modifications of goggles or helmet\n- Battery must last at least 4 hours\n- The refresh rate must be at least 1Hz \n- Device must be usable with winter gloves\n\n## Criteria\n- Mass\n- Volume/dimensions\n- Water/particle resistance\n- Battery life\n- Refresh rate\n- Cost\n- Operating temperature"
+   "body": "# Idea name AR Snowboard Goggles\n\n## Problem\nSnowboarders and skiiers use apps such as Slopes and Strava to track their stats on runs and to locate their friends on other parts of the mountain. However using your phone for these apps poses several problems while on the mountain:\n1. drains phone battery quickly\n2. unable to check speed while on run\n3. need to take off gloves and check phone to use apps\n\n## Proposed solution\nCreate a goggle attachment that creates a display of speeds and location arrows. The locational arrows point to people in your party and/or mountain structures (chalet, lifts).\n\n## Decision notes\n- Not selected. We went with Monorail Pick and Place (SHARE)\n\n## Objective\n- Display current speed, heading, altitude and direction to nearest friend\n- The attachment should be less than $250\n- light weight < 500g\n- Device should record video footage\n- Device should non-invasively attaches to most helmet/goggles\n- Device should be water resistant\n\n## Constraints\n- Device must operate in sub-zero temperatures\n- Device must meet IP44 for snow/water resistance\n- Device must not require permanent modifications of goggles or helmet\n- Battery must last at least 4 hours\n- The refresh rate must be at least 1Hz \n- Device must be usable with winter gloves\n\n## Criteria\n- Mass\n- Volume/dimensions\n- Water/particle resistance\n- Battery life\n- Refresh rate\n- Cost\n- Operating temperature"
   },
   {
    "id": "ideas/2026-09-21-multispectral-sar-goggles",
    "kind": "idea",
    "title": "Multispectral Search and Rescue Snow Goggles",
    "date": "2026-09-21",
-   "updated": "2026-09-22",
+   "updated": "2026-12-01",
    "authors": [
     "Justin",
     "Khushmeet"
@@ -374,11 +374,11 @@
     "outdoors"
    ],
    "attendees": [],
-   "status": "shortlisted",
+   "status": "rejected",
    "summary": "",
    "source": "ideas/2026-09-21-multispectral-sar-goggles.md",
    "attachments": [],
-   "body": "# Multispectral Search and Rescue Snow Goggles\n\n## Problem\nSearch and resuce (SAR) workers in harsh environments (i.e. blizzards, snow storms, avalanches) have limited visibility when responding to SOS reports. \n\n## Proposed solution\nDevelop a pair of multispectral (i.e. IR, Thermal) goggles which can automatically determine which specturm gives the greatest visibility/contrast. Additionally, goggles can also have HUD which displays location to nearest search party member to assist in search efforts. \n\n## Why it's worth doing\nSince SAR workers will already be wearing snow goggles in extreme environments, a multispectral pair of goggles could enhance successful SAR efforts by giving SAR workers enhanced visibility, especially post-avalanche or during heavy snowstorms for example. \n\n## Concerns and risks\n- Overall package would be too bulky/heavy to be practical\n- Refresh rate might not be fast enough and may cause dizzines or motion sickness\n- Battery life must last long enough to be useful\n- Display resolution must be high enough to allow for small/far away targets to be discernable from wildlife\n\n## Objectives\n- Weight should be less 500g\n- Battery life should be at least 8 hours \n- Spectral band switching should occur automatically during contrast change\n- Refresh rate should be at least 72Hz to mitigate nausea\n- Should be able to identify a person within a 3 metre range\n- The device should be able to work in cold climates\n\n## Constraints\n- Device must operate in sub-zero temperatures\n- Device must meet IP44 for snow/water resistance\n- Device must not extend further than 10cm beyond a regular goggle profile\n- Battery must last 6 hours with continuous use\n- The refresh rate must be at least 60Hz \n- Device must be usable with winter gloves\n\n## Criteria\n- Mass\n- Volume/dimensions\n- Water/particle resistance\n- Battery life\n- Refresh rate\n- Visible range\n- Cost\n- Operating temperature\n- Spectral switching time\n- Resolution\n\n## Decision Notes\n- N/A"
+   "body": "# Multispectral Search and Rescue Snow Goggles\n\n## Problem\nSearch and resuce (SAR) workers in harsh environments (i.e. blizzards, snow storms, avalanches) have limited visibility when responding to SOS reports. \n\n## Proposed solution\nDevelop a pair of multispectral (i.e. IR, Thermal) goggles which can automatically determine which specturm gives the greatest visibility/contrast. Additionally, goggles can also have HUD which displays location to nearest search party member to assist in search efforts. \n\n## Why it's worth doing\nSince SAR workers will already be wearing snow goggles in extreme environments, a multispectral pair of goggles could enhance successful SAR efforts by giving SAR workers enhanced visibility, especially post-avalanche or during heavy snowstorms for example. \n\n## Concerns and risks\n- Overall package would be too bulky/heavy to be practical\n- Refresh rate might not be fast enough and may cause dizzines or motion sickness\n- Battery life must last long enough to be useful\n- Display resolution must be high enough to allow for small/far away targets to be discernable from wildlife\n\n## Objectives\n- Weight should be less 500g\n- Battery life should be at least 8 hours \n- Spectral band switching should occur automatically during contrast change\n- Refresh rate should be at least 72Hz to mitigate nausea\n- Should be able to identify a person within a 3 metre range\n- The device should be able to work in cold climates\n\n## Constraints\n- Device must operate in sub-zero temperatures\n- Device must meet IP44 for snow/water resistance\n- Device must not extend further than 10cm beyond a regular goggle profile\n- Battery must last 6 hours with continuous use\n- The refresh rate must be at least 60Hz \n- Device must be usable with winter gloves\n\n## Criteria\n- Mass\n- Volume/dimensions\n- Water/particle resistance\n- Battery life\n- Refresh rate\n- Visible range\n- Cost\n- Operating temperature\n- Spectral switching time\n- Resolution\n\n## Decision Notes\n- Not selected. We went with Monorail Pick and Place (SHARE)"
   }
  ],
  "documents": [
