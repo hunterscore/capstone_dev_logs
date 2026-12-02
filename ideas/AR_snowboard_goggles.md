@@ -2,7 +2,7 @@
 title: AR Snowboard Goggles
 date: 2026-09-22
 author: [Nathan]
-status: shortlisted
+status: rejected
 tags: [outdoors]
 ---
 
@@ -18,7 +18,7 @@ Snowboarders and skiiers use apps such as Slopes and Strava to track their stats
 Create a goggle attachment that creates a display of speeds and location arrows. The locational arrows point to people in your party and/or mountain structures (chalet, lifts).
 
 ## Decision notes
-N/A
+- Not selected. We went with Monorail Pick and Place (SHARE)
 
 ## Objective
 - Display current speed, heading, altitude and direction to nearest friend

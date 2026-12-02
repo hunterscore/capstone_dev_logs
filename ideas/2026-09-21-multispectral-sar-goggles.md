@@ -2,7 +2,7 @@
 title: Multispectral Search and Rescue Snow Goggles
 date: 2026-09-21
 author: [Justin, Khushmeet]
-status: shortlisted
+status: rejected
 tags: [outdoors]
 ---
 
@@ -52,4 +52,4 @@ Since SAR workers will already be wearing snow goggles in extreme environments, 
 - Resolution
 
 ## Decision Notes
-- N/A
+- Not selected. We went with Monorail Pick and Place (SHARE)

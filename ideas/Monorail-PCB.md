@@ -2,7 +2,7 @@
 title: Monorail PCB
 date: 2026-09-30
 author: [Justin]
-status: shortlisted
+status: rejected
 tags: [placing]
 ---
 
@@ -15,7 +15,7 @@ Automate PCB assembly.
 Create a system that spans on a rail to assemble, heat, and test a PCB.
 
 ## Decision notes
-N/A
+- Not selected. We went with Monorail Pick and Place (SHARE)
 
 ## Objective
 - Pick and place parts for contained workspaces (i.e. hoods, enclosures)

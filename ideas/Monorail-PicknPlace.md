@@ -2,7 +2,7 @@
 title: Monorail Pick and Place
 date: 2026-09-30
 author: [Hunter]
-status: shortlisted
+status: selected
 tags: [placing]
 ---
 
@@ -16,7 +16,8 @@ Automating work in chemical labs. Need movement across a long workbench. With mo
 Create a monorail tripteron system that spans a long y axis.
 
 ## Decision notes
-N/A
+- Selected. Became SHARE, a bench-mounted sample-handling system for self-driving labs
+- Monorail tripteron design picked at the PDP (Oct 15), top score in the weighted decision matrix
 
 ## Objective
 - Pick and place parts for contained workspaces (i.e. hoods, enclosures)

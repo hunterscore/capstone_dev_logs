@@ -2,7 +2,7 @@
 title: MAL-02: Metal Deposition Semiconductor Process Tool
 date: 2026-09-22
 author: [Hunter, Justin, Khushmeet, Nathan]
-status: considering
+status: rejected
 tags: [outdoors]
 ---
 
@@ -10,3 +10,6 @@ tags: [outdoors]
 
 ## Problem
 [MicroAlchemy](https://uwaterloo.ca/centre-for-work-integrated-learning/catalogs/capstone-projects/mal-02)
+
+## Decision notes
+- Not selected. We went with Monorail Pick and Place (SHARE)

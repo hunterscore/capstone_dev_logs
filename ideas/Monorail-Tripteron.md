@@ -2,7 +2,7 @@
 title: Monorail Tripteron
 date: 2026-09-30
 author: [Nathan]
-status: shortlisted
+status: rejected
 tags: [printing]
 ---
 
@@ -15,7 +15,7 @@ tags: [printing]
 Create a monorail tripteron system that spans a long y axis.
 
 ## Decision notes
-N/A
+- Not selected. We went with Monorail Pick and Place (SHARE)
 
 ## Objective
 - Print parts longer than a desktop printer
