@@ -1,12 +1,191 @@
 {
- "generated": "2026-11-04T18:37:59Z",
+ "generated": "2026-12-02T00:24:28Z",
  "counts": {
-  "log": 0,
+  "log": 9,
   "minutes": 2,
   "idea": 6,
-  "documents": 0
+  "documents": 4
  },
  "entries": [
+  {
+   "id": "logs/2026-11-26-3d-cad-complete",
+   "kind": "log",
+   "title": "3D CAD model complete",
+   "date": "2026-11-26",
+   "updated": "2026-12-01",
+   "authors": [
+    "Justin"
+   ],
+   "tags": [
+    "mechanical",
+    "cad"
+   ],
+   "attendees": [],
+   "status": null,
+   "summary": "Full CAD assembly of the SHARE monorail tripteron is done.",
+   "source": "logs/2026-11-26-3d-cad-complete.md",
+   "attachments": [
+    {
+     "path": "docs/cad-assembly.png",
+     "name": "cad-assembly.png",
+     "ext": "PNG",
+     "size": "613.6 KB"
+    }
+   ],
+   "body": "# 3D CAD model complete\n\nFull* CAD assembly of the SHARE monorail tripteron is done.\n\n![CAD assembly of the monorail tripteron](docs/cad-assembly.png)\n\n## What's in it\n\n- **Rail:** aluminum extrusion along the bench, GT2 belts will run inside\n- **Carriages:** 3 on the shared rail, each with its own NEMA 17 and a pivot mount for its arm chain\n- **Arm chains:** 3 chains of carbon fiber tubes, two links each with an elbow, running carriage → platform\n- **Joints:** thrust bearings at every joint\n- **Moving platform:** plate where the three chains meet"
+  },
+  {
+   "id": "logs/2026-11-interfacing-design",
+   "kind": "log",
+   "title": "Interfacing design",
+   "date": "2026-11-23",
+   "updated": "2026-12-01",
+   "authors": [
+    "Khushmeet",
+    "Nathan",
+    "Hunter"
+   ],
+   "tags": [
+    "interfacing"
+   ],
+   "attendees": [],
+   "status": null,
+   "summary": "Designed the software chain from the orchestrator down to the motor controller, built on Klipper. Proof of concept drove all three carriages from a web dashboard.",
+   "source": "logs/2026-11-interfacing-design.md",
+   "attachments": [],
+   "body": "# Interfacing design\n\nDesigned the software chain from the orchestrator down to the motor controller, built on Klipper. Proof of concept drove all three carriages from a web dashboard.\n\n## Orchestration\n\n- Client computer sits between the SDL platforms and SHARE\n- Keeps a job queue + sample registry (where each sample is, and its status)\n- Flow:\n  1. Platform requests a move (e.g. Sample 02 → Instrument 1)\n  2. Client queues the job and sends it to SHARE\n  3. SHARE finds the sample by ID tag, picks and places it\n  4. SHARE confirms, client updates the registry\n  5. Client tells the receiving instrument the sample arrived\n\n## Software stack\n\n| Layer | Hardware | Software | Job |\n| --- | --- | --- | --- |\n| Client | Laptop browser | Mainsail | Dashboard: jog, G-code, status |\n| API | Pi 4 | Moonraker | Jobs, files, status |\n| Motion host | Pi 4 | Klippy | Kinematics, motion planning |\n| MCU | STM32F401RE Nucleo | Klipper firmware | Step timing, endstops, sensors |\n\n- Mainsail ↔ Moonraker: HTTP/WebSocket\n- Moonraker ↔ Klippy: Unix socket\n- Klippy ↔ STM32: USB serial, 250000 baud\n\n## Motion control\n\n- Open-loop\n- IK solver turns a target (X, Y, Z) into carriage positions (d1, d2, d3)\n- Pi plans trajectory and velocity in a Python Klipper module, STM32 handles step/dir timing\n\n```\nd1 = Y_G − (√3·r)/2 − (X_G − r/2)·tan α1\nd2 = Y_G − Z_G·tan α2\nd3 = Y_G + (√3·r)/2 + (X_G − r/2)·tan α3\n```\n\n## Proof of concept\n\n- Mainsail connected to the Pi (`share-pi`) with DEMO and MOVE ALL macros\n- Demo started with all carriages at 0 mm → (50, 80, 30) mm → (20, 40, 70) mm → back to zero\n\n## Next steps\n\n- Move IK into the Python Klipper module and retest `IK_MOVE`\n- Pick the Pi ↔ STM32 link: PoC used USB serial, schematic shows direct UART"
+  },
+  {
+   "id": "logs/2026-11-compliant-gripper",
+   "kind": "log",
+   "title": "Compliant gripper end effector",
+   "date": "2026-11-17",
+   "updated": "2026-12-01",
+   "authors": [
+    "Khushmeet"
+   ],
+   "tags": [
+    "mechanical",
+    "end-effector"
+   ],
+   "attendees": [],
+   "status": null,
+   "summary": "Switched from a cable-driven gripper to a compliant one. It mounts under the moving platform and closes on a container until it hits a target radius or grip force.",
+   "source": "logs/2026-11-compliant-gripper.md",
+   "attachments": [],
+   "body": "# Compliant gripper end effector\n\nSwitched from a cable-driven gripper to a compliant one. It mounts under the moving platform and closes on a container until it hits a target radius or grip force.\n\n## Requirements\n\n- Handle typical lab consumables (vials, vacutainers)\n- Payloads up to 200 g\n- Grip the smallest vial, ~1 cm diameter\n\n## Pick-and-place cycle\n\n1. Stereo scan gets the vial's height and radius\n2. Descend to pickup height\n3. Close until target radius or strain-gauge force target (STM32 runs the force loop)\n4. Camera confirms the sample ID in the gripper. No grip → rescan and retry\n5. At drop-off, open and camera confirms placement\n\nOn any fault, the gripper keeps holding the sample (if applicable).\n\n## Decisions\n\n- Compliant gripper over cable-driven"
+  },
+  {
+   "id": "logs/component-selection",
+   "kind": "log",
+   "title": "Component selection",
+   "date": "2026-11-13",
+   "updated": "2026-12-01",
+   "authors": [
+    "Justin",
+    "Khushmeet",
+    "Nathan"
+   ],
+   "tags": [
+    "components"
+   ],
+   "attendees": [],
+   "status": null,
+   "summary": "Picked the motion, control, sensing and power parts. Pi 4 does vision and job planning, an STM32 Nucleo does step timing, and a 24 V supply runs three NEMA 17s through TMC2209 drivers.",
+   "source": "logs/component-selection.md",
+   "attachments": [],
+   "body": "# Component selection\n\nPicked the motion, control, sensing and power parts. Pi 4 does vision and job planning, an STM32 Nucleo does step timing, and a 24 V supply runs three NEMA 17s through TMC2209 drivers.\n\n## Components\n\n| Subsystem | Part | Role |\n| --- | --- | --- |\n| Motion | 3× NEMA 17 | Drive the carriages |\n| Motion | 3× TMC2209 | STEP/DIR drivers, UART config, stall-detect homing |\n| Motion | GT2 belts (wide, fiberglass) | Carriage drive |\n| Structure | Aluminum extrusion | Rail, belts inside |\n| Structure | Carbon fiber tubes | Arm links |\n| Structure | Thrust bearings | Arm joints |\n| Structure | Drag chain | Cable management |\n| Control | STM32F401RE Nucleo | Klipper firmware: step timing, endstops, sensors, gripper force loop, safety |\n| Compute | Raspberry Pi 4 | Vision, ID tags, jobs, path planning, Klipper host |\n| Sensing | Pi Camera Module 3 (CSI) | Overhead scan, ID tags, stereo depth |\n| Sensing | Strain gauge | Gripper force |\n| Sensing | Limit switches | Safety |\n| Power | 24 V supply | Motor + logic power |\n| Power | 24 → 5 V buck converter | Logic power for STM32, drivers, Pi |\n| Safety | 6 A fuse + E-stop | Protect / cut the motor supply |\n\n## Power\n\n- Mains → 24 V supply with two outputs\n- Output 1 → buck → 5 V to the STM32 (E5V) and driver logic (VCC); its USB port powers the Pi\n- Output 2 → 6 A fuse → E-stop → driver motor supply (VM)\n- E-stop only kills motor power, so the Pi and STM32 stay on\n- 24 V is under the 30 V power constraint\n\n## Signals\n\n| Link | Connection |\n| --- | --- |\n| Pi → STM32 | UART (TX/RX) |\n| STM32 → driver 1 | STEP PA0, DIR PB0 |\n| STM32 → driver 2 | STEP PA1, DIR PB1 |\n| STM32 → driver 3 | STEP PA6, DIR PB2 |\n| STM32 → all drivers | Shared single-wire UART: PA2 through 1 kΩ, joined to PA3 |\n| Camera → Pi | CSI |\n\n## Next steps\n\n- Give each TMC2209 a unique UART address (0–3) via MS1/MS2. They share one line, and the firmware config has to match\n- Pick the Pi ↔ STM32 link: schematic says UART, PoC used USB serial\n- Double-check PA2/PA3. On Nucleo-64 boards they're wired to the ST-LINK virtual COM port by default, so USB comms and the driver UART bus could collide\n- Add missing parts to the schematic: gripper actuator, strain gauge, limit switches\n- Build the BOM and check it against the $1500 prototype limit"
+  },
+  {
+   "id": "logs/belt-drive",
+   "kind": "log",
+   "title": "Belt drive instead of screw drive",
+   "date": "2026-11-11",
+   "updated": "2026-12-01",
+   "authors": [
+    "Justin",
+    "Nathan"
+   ],
+   "tags": [
+    "mechanical",
+    "drivetrain"
+   ],
+   "attendees": [],
+   "status": null,
+   "summary": "Going with belts over a lead screw for the carriages, since a lead screw long enough for the rail is too expensive.",
+   "source": "logs/belt-drive.md",
+   "attachments": [],
+   "body": "# Belt drive instead of screw drive\n\nGoing with belts over a lead screw for the carriages, since a lead screw long enough for the rail is too expensive.\n\n## Layout\n\n- 3× NEMA 17, one per carriage, each driving its own GT2 belt\n- Wide, fiberglass-reinforced belts for the long run (1200 mm workspace along the table)\n- Belts routed inside the aluminum rail extrusion\n- Drag chain for cables along the rail\n- Homing by motor-current stall detection\n\n## Decisions\n\n- Belt drive over screw drive (cost)\n- Wide fiberglass-reinforced GT2 belts\n- Belts inside the rail extrusion"
+  },
+  {
+   "id": "logs/material-selection",
+   "kind": "log",
+   "title": "Material selection",
+   "date": "2026-11-09",
+   "updated": "2026-12-01",
+   "authors": [
+    "Justin"
+   ],
+   "tags": [
+    "mechanical",
+    "materials"
+   ],
+   "attendees": [],
+   "status": null,
+   "summary": "Compared materials for the arm linkages by specific stiffness and deflection. Hollow carbon fiber tubes deflect the least, so that's the pick.",
+   "source": "logs/material-selection.md",
+   "attachments": [],
+   "body": "# Material selection\n\nCompared materials for the arm linkages by specific stiffness and deflection. Hollow carbon fiber tubes deflect the least, so that's the pick.\n\n## Method\n\n- Specific stiffness = `E/ρ`. Higher means stiffer for the same mass\n- Deflection from a cantilever with an end load: `δ = F·L³/(3·E·I)`\n- Load case: 60 cm arm, 200 g max payload at the tip\n\n## Results\n\n| Material | Specific stiffness (GPa/(g/cm³)) | Deflection (L = 60 cm, 200 g) |\n| --- | --- | --- |\n| **Carbon fiber** | **~85** | **~0.66 mm** |\n| Aluminum 6061-T6 | ~25 | ~1.30 mm |\n| 3D-printed PLA | ~2 | ~25.52 mm |\n\n- Carbon fiber is ~3.4× stiffer per unit mass than aluminum and deflects about half as much\n- PLA is out, way too much deflection\n\n## Decisions\n\n- Hollow carbon fiber tubes for the arm links"
+  },
+  {
+   "id": "logs/stereo-depth-analysis",
+   "kind": "log",
+   "title": "Stereo depth analysis",
+   "date": "2026-11-06",
+   "updated": "2026-12-01",
+   "authors": [
+    "Nathan",
+    "Hunter"
+   ],
+   "tags": [
+    "sensors",
+    "localization"
+   ],
+   "attendees": [],
+   "status": null,
+   "summary": "Worked out how accurately the single-camera stereo scan can measure vial height, based on disparity matching error.",
+   "source": "logs/stereo-depth-analysis.md",
+   "attachments": [
+    {
+     "path": "docs/stereo-depth-error.png",
+     "name": "stereo-depth-error.png",
+     "ext": "PNG",
+     "size": "96.5 KB"
+    }
+   ],
+   "body": "# Stereo depth analysis\n\nWorked out how accurately the single-camera stereo scan can measure vial height, based on disparity matching error.\n\n## Error model\n\n- Depth from stereo: `Z = f·B/d` (focal length, baseline, disparity)\n- Disparity error: `ΔZ ≈ Z²/(f·B)·Δd`. A closer camera and a wider baseline both help\n- Radius parallax error: `Δr = r_app·h/Z_scan`\n\n## Assumptions\n\n- Placeholder values: 12 MP stills (f ≈ 3386 px), 0.5 px matching error\n- The ±1 mm allowed Z error is arbitrary, but it shows what we need\n- Scanning has to be slow, ~35 mm/s\n\n## Results\n\n![Stereo depth error vs. baseline at three camera heights](docs/stereo-depth-error.png)\n\n- Error drops off quickly as the baseline gets wider\n- Error grows with the square of camera height, so the 350 mm max height is by far the hardest case"
+  },
+  {
+   "id": "logs/localization-camera-ir",
+   "kind": "log",
+   "title": "Localization changed to camera and vertical IR sensor",
+   "date": "2026-11-04",
+   "updated": "2026-12-01",
+   "authors": [
+    "Nathan",
+    "Hunter"
+   ],
+   "tags": [
+    "sensors",
+    "localization"
+   ],
+   "attendees": [],
+   "status": null,
+   "summary": "Switched localization to a camera + vertical IR sensor. The camera finds and IDs vials from above, and stereo shots from different gantry positions give each vial's height.",
+   "source": "logs/localization-camera-ir.md",
+   "attachments": [],
+   "body": "# Localization changed to camera and vertical IR sensor\n\nSwitched localization to a camera + vertical IR sensor. The camera finds and IDs vials from above, and stereo shots from different gantry positions give each vial's height.\n\n## Camera pipeline\n\n**Calibration**\n\n- Set the table bounding box, max and pickup heights, robot geometry and camera calibration (curve vs. focal length)\n- On homing, find a fiducial on the table and set it as the origin (0, 0)\n\n**Overhead scan**\n\n- Raster-scan the table at max height and stitch the images\n- Detect vials with bounding boxes\n- Read ID tags and match them to the sample registry\n- Map pixel → global coordinates\n\n**Stereo scan**\n\n- Move above the target, take three images\n- Get true height and radius from `Z = f·B/d` (focal length, baseline, disparity)\n- Solving both Z_X and Z_Y gives error correction on glass\n- Optionally repeat for the drop-off slot\n- Only one camera (Pi Camera Module 3). The baseline is just how far the gantry moves between shots\n\n## Decisions\n\n- Localize with a camera + vertical IR sensor"
+  },
   {
    "id": "minutes/detailed-design",
    "kind": "minutes",
@@ -27,6 +206,39 @@
    "source": "minutes/detailed-design.md",
    "attachments": [],
    "body": "# Kinematics and End Effector\n\n**Time.** 00:00–00:00, location.\n\n## Discussion\n\nThis section covers the signal and control flow for the single-rail 3-PRRR parallel manipulator and its sample gripper.\n\n### 1. Overall System Pipeline\n\nFrom a target coordinate to the realized end-effector position.\n\n| Step | Stage | What happens |\n|------|-------|--------------|\n| 1 | **Spatial Target Input** | Desired end-effector location, target (X, Y, Z) |\n| 2 | **Kinematic Solver** (Raspberry Pi / host) | Closed-form 3-PRRR inverse kinematics: (X, Y, Z) → (d1, d2, d3) |\n| 3 | **Motion Controller** (32-bit MCU firmware) | Displacement to steps via `STEPS_PER_MM`; pulse generation and trapezoidal velocity ramping |\n| 4 | **Actuation & Drive Train** | 3x stepper motors with TMC2209 silent drivers; continuous GT2 timing belt loop |\n| 5 | **Single-Rail Transmission** (3-PRRR) | 3x collinear carriages on a central extrusion track; passive linkage arms with free revolute joints |\n| 6 | **End-Effector Output** | Realized 3D coordinate (X, Y, Z); electromechanical parallel-jaw sample gripper |\n\n### 2. Gripper Operation Sequence\n\nFull lifecycle of a pick, transit and release.\n\n1. **Pre-grip and object detection**\n   - ToF IR sensor (VL53L1X) checks that the vial is present.\n   - The Pi commands the lead-screw motor to start closing.\n2. **Active clamping**\n   - A micro stepper drives the parallel jaws inward.\n   - The strain gauge load cell flexes under contact force.\n3. **Strain gauge signal conditioning**\n   - The Wheatstone bridge outputs a differential mV signal.\n   - The HX711 24-bit ADC amplifies and digitizes it at 80 Hz.\n4. **Force comparison: is F_meas ≥ F_target?**\n   - **No:** continue driving the motor inward and return to step 3.\n   - **Yes:** halt the motor immediately and engage holding torque.\n5. **In-transit sample drop protection**\n   - Rail transit begins along the Y-axis track.\n   - The strain gauge is polled continuously in the background.\n   - If F_meas drops below the threshold, trigger a drop alert.\n6. **Sample release**\n   - Target destination reached.\n   - The lead-screw motor reverses to retract the jaws.\n\n### 3. Gripper Force Control Loop\n\nThe closed loop that clamps the sample at a fixed force and monitors for drops.\n\n1. **Initial grip command**\n   - Set the target force threshold (e.g., F_target = 2.0 N).\n   - The Pi commands the lead-screw stepper to close the jaws.\n2. **Continuous signal sampling**\n   - The lead screw closes the parallel jaws on the sample.\n   - The HX711 samples the load cell at 80 Hz.\n3. **Threshold check: is F_meas ≥ F_target?**\n   - **No:** continue the motor inward drive and return to step 2.\n   - **Yes:** halt the motor instantly and engage holding current.\n4. **In-transit sample drop monitor**\n   - The rail moves the sample along the Y-axis track.\n   - Background check: if F_meas falls below 0.2 N, alert and halt.\n\n### 4. Z-Height Closed-Loop Correction\n\nUses the ToF sensor to correct vertical error against the benchtop.\n\n1. **Real-time distance read:** the VL53L1X measures height above the benchtop (Z_measured).\n2. **Error calculation:** ΔZ = Z_target − Z_measured.\n3. **Tolerance check: does the magnitude of ΔZ exceed 0.2 mm?**\n   - **No:** maintain the current trajectory; no adjustment needed.\n   - **Yes:** recalculate the 3-PRRR IK and adjust the d1, d2, d3 carriages.\n\n### 5. Motion Planning and StallGuard Safety\n\nFrom target coordinate to motion, with jam detection.\n\n1. **Spatial coordinate target:** input the desired (X, Y, Z) in mm.\n2. **Closed-form kinematic solver:** the Raspberry Pi computes carriage positions (d1, d2, d3) using linear 3-PRRR algebraic equations [4].\n3. **Pulse generation and motion**\n   - The motion controller converts (d1, d2, d3) to step counts.\n   - The TMC2209 drivers execute a trapezoidal velocity profile.\n4. **StallGuard safety back-EMF loop**\n   - The TMC2209 continuously monitors motor back-EMF.\n   - **No spike:** continue motion.\n   - **Spike:** a physical obstacle or jam is detected, so trigger an emergency interrupt and disable motor torque.\n\n## Decisions\n\n- **Main controller:** [Raspberry Pi 4 Model B (4 GB)](https://www.pishop.ca/product/raspberry-pi-4-model-b-4gb/)\n- **Low-level communication:** STM32 Nucleo connected to the stepper drivers\n\n## Action items\n\n- [ ] Kinematic Solver to target step counts — Khushmeet, 2026-11-07"
+  },
+  {
+   "id": "logs/monte-carlo-arm-geometry",
+   "kind": "log",
+   "title": "Monte Carlo simulation of arm angle and arm length",
+   "date": "2026-11-02",
+   "updated": "2026-12-01",
+   "authors": [
+    "Justin"
+   ],
+   "tags": [
+    "mechanical",
+    "simulation"
+   ],
+   "attendees": [],
+   "status": null,
+   "summary": "Ran a Monte Carlo sweep over the arm tilt angles and arm length to find the geometry that reaches the most of the target workspace. The geometry we presented reaches 131 L, 55% of the target volume.",
+   "source": "logs/monte-carlo-arm-geometry.md",
+   "attachments": [
+    {
+     "path": "docs/monte-carlo-workspace-top.png",
+     "name": "monte-carlo-workspace-top.png",
+     "ext": "PNG",
+     "size": "737.1 KB"
+    },
+    {
+     "path": "docs/monte-carlo-workspace-3d.png",
+     "name": "monte-carlo-workspace-3d.png",
+     "ext": "PNG",
+     "size": "283.1 KB"
+    }
+   ],
+   "body": "# Monte Carlo simulation of arm angle and arm length\n\nRan a Monte Carlo sweep over the arm tilt angles and arm length to find the geometry that reaches the most of the target workspace. The geometry we presented reaches 131 L, 55% of the target volume.\n\n## Setup\n\n- Target workspace: 550 mm X (table depth) × 1200 mm Y (along the table) × 350 mm Z (height)\n- Varied the three chain tilt angles and the arm length\n\n## Result\n\n| Parameter | Value |\n| --- | --- |\n| Tilt angles α | 25°, 13°, 8° |\n| Arm length L | 300 mm |\n| Reachable volume | 131 L |\n| Task coverage | 55% |\n\n- Reach covers most of the table length but narrows at the start of the rail\n- The first ~150–200 mm of depth next to the rail is out of reach\n\n![Top-down view of the reachable workspace](docs/monte-carlo-workspace-top.png)\n\n![3D view of the reachable workspace inside the task box](docs/monte-carlo-workspace-3d.png)"
   },
   {
    "id": "minutes/2026-10-15",
@@ -169,5 +381,58 @@
    "body": "# Multispectral Search and Rescue Snow Goggles\n\n## Problem\nSearch and resuce (SAR) workers in harsh environments (i.e. blizzards, snow storms, avalanches) have limited visibility when responding to SOS reports. \n\n## Proposed solution\nDevelop a pair of multispectral (i.e. IR, Thermal) goggles which can automatically determine which specturm gives the greatest visibility/contrast. Additionally, goggles can also have HUD which displays location to nearest search party member to assist in search efforts. \n\n## Why it's worth doing\nSince SAR workers will already be wearing snow goggles in extreme environments, a multispectral pair of goggles could enhance successful SAR efforts by giving SAR workers enhanced visibility, especially post-avalanche or during heavy snowstorms for example. \n\n## Concerns and risks\n- Overall package would be too bulky/heavy to be practical\n- Refresh rate might not be fast enough and may cause dizzines or motion sickness\n- Battery life must last long enough to be useful\n- Display resolution must be high enough to allow for small/far away targets to be discernable from wildlife\n\n## Objectives\n- Weight should be less 500g\n- Battery life should be at least 8 hours \n- Spectral band switching should occur automatically during contrast change\n- Refresh rate should be at least 72Hz to mitigate nausea\n- Should be able to identify a person within a 3 metre range\n- The device should be able to work in cold climates\n\n## Constraints\n- Device must operate in sub-zero temperatures\n- Device must meet IP44 for snow/water resistance\n- Device must not extend further than 10cm beyond a regular goggle profile\n- Battery must last 6 hours with continuous use\n- The refresh rate must be at least 60Hz \n- Device must be usable with winter gloves\n\n## Criteria\n- Mass\n- Volume/dimensions\n- Water/particle resistance\n- Battery life\n- Refresh rate\n- Visible range\n- Cost\n- Operating temperature\n- Spectral switching time\n- Resolution\n\n## Decision Notes\n- N/A"
   }
  ],
- "documents": []
+ "documents": [
+  {
+   "path": "docs/cad-assembly.png",
+   "name": "cad-assembly.png",
+   "ext": "PNG",
+   "size": "613.6 KB",
+   "updated": "2026-12-01",
+   "citedBy": [
+    {
+     "id": "logs/2026-11-26-3d-cad-complete",
+     "title": "3D CAD model complete"
+    }
+   ]
+  },
+  {
+   "path": "docs/monte-carlo-workspace-3d.png",
+   "name": "monte-carlo-workspace-3d.png",
+   "ext": "PNG",
+   "size": "283.1 KB",
+   "updated": "2026-12-01",
+   "citedBy": [
+    {
+     "id": "logs/monte-carlo-arm-geometry",
+     "title": "Monte Carlo simulation of arm angle and arm length"
+    }
+   ]
+  },
+  {
+   "path": "docs/monte-carlo-workspace-top.png",
+   "name": "monte-carlo-workspace-top.png",
+   "ext": "PNG",
+   "size": "737.1 KB",
+   "updated": "2026-12-01",
+   "citedBy": [
+    {
+     "id": "logs/monte-carlo-arm-geometry",
+     "title": "Monte Carlo simulation of arm angle and arm length"
+    }
+   ]
+  },
+  {
+   "path": "docs/stereo-depth-error.png",
+   "name": "stereo-depth-error.png",
+   "ext": "PNG",
+   "size": "96.5 KB",
+   "updated": "2026-12-01",
+   "citedBy": [
+    {
+     "id": "logs/stereo-depth-analysis",
+     "title": "Stereo depth analysis"
+    }
+   ]
+  }
+ ]
 }
